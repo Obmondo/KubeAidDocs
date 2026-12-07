@@ -59,6 +59,7 @@ const config = {
   ],
 
   markdown: {
+    format: 'detect',
     mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'warn',
@@ -88,7 +89,8 @@ const config = {
           path: './content/docs',
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
-          editUrl: 'https://github.com/Obmondo/KubeAid/tree/main/',
+          editUrl: ({ docPath }) =>
+            `https://github.com/Obmondo/KubeAid/tree/master/docs/${docPath}`,
           beforeDefaultRemarkPlugins: [remarkGithubAdmonitionsToDirectives],
         },
         blog: false,
@@ -127,12 +129,6 @@ const config = {
             sidebarId: 'gettingStartedSidebar',
             position: 'left',
             label: 'Getting Started',
-          },
-          {
-            type: 'docSidebar',
-            sidebarId: 'providersSidebar',
-            position: 'left',
-            label: 'Providers',
           },
           {
             type: 'search',
