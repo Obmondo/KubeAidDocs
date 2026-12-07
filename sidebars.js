@@ -12,10 +12,14 @@ const sidebars = {
       collapsed: false,
       items: [
         'kubeaid/why-kubeaid',
+        'kubeaid/comparison',
         'kubeaid/features-technical-details',
         'kubeaid/helm-umbrella-pattern',
         'kubeaid/prometheus-configuration',
         'kubeaid/gitops-drift-detection',
+        'kubeaid/security-design',
+        'kubeaid/decisions',
+        'kubeaid/decisions/gitops',
       ],
     },
     {
@@ -34,30 +38,21 @@ const sidebars = {
       label: 'Cluster Design',
     },
     {
+      type: 'doc',
+      id: 'monitoring',
+      label: 'Monitoring',
+    },
+    {
       type: 'category',
       label: 'Operations',
       items: [
         'operations/backup-restore',
         'operations/node-reboot',
-        'operations/aws-private-link-setup',
-        'operations/operations-tips',
-        {
-          type: 'category',
-          label: 'Monitoring',
-          items: [
-            'operations/monitoring/pod-autoscaling',
-            'operations/monitoring/prometheus-namespaces',
-          ],
-        },
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Development',
-      items: [
-        'development/ci-cd-setup',
-        'development/helm_charts',
-        'development/release-procedure',
+        'operations/fixing-a-k8s-node-disk',
+        'operations/hetzner-bare-metal-k8s-upgrade',
+        'operations/update-kubeaid-argocd-apps',
+        'operations/argocd-apps-service-window',
+        'operations/vpn-cluster-ha-control-plane',
       ],
     },
     {
@@ -65,27 +60,54 @@ const sidebars = {
       label: 'Guides',
       items: [
         'guides/harbor-registry',
-        'guides/hetzner-server-buy-guides',
-        'guides/release',
+        'guides/backup-exporter',
+        'guides/ci-cd-setup',
+        'guides/cilium-host-firewall',
+        'guides/ciso-assistant',
+        {
+          type: 'category',
+          label: 'Hetzner',
+          items: [
+            'guides/hetzner/hetzner-server-buy-guides',
+            'guides/hetzner/hetzner-hardware-failures',
+            'guides/hetzner/rotate-cloud-credentials',
+          ],
+        },
         {
           type: 'category',
           label: 'Access Tokens',
           items: [
-            'guides/access-token/github',
-            'guides/access-token/gitlab',
+            {
+              type: 'doc',
+              id: 'guides/access-token/github',
+              label: 'GitHub',
+            },
+            {
+              type: 'doc',
+              id: 'guides/access-token/gitlab',
+              label: 'GitLab',
+            },
           ],
         },
       ],
     },
     {
-      type: 'doc',
-      id: 'update_kubeaid_argocd_apps',
-      label: 'Update ArgoCD Apps',
+      type: 'category',
+      label: 'Maintainer Docs',
+      items: [
+        'maintainers/manage-helm-charts',
+        'maintainers/release',
+      ],
     },
     {
       type: 'doc',
-      id: 'updating-your-kubernetes-cluster',
-      label: 'Updating Kubernetes Cluster',
+      id: 'troubleshooting',
+      label: 'Troubleshooting',
+    },
+    {
+      type: 'doc',
+      id: 'faq',
+      label: 'FAQ',
     },
   ],
 
@@ -102,56 +124,9 @@ const sidebars = {
         },
         'getting-started/prerequisites',
         'getting-started/pre-configuration',
-        'getting-started/bootstrap',
+        'getting-started/installation',
         'getting-started/post-configuration',
-        'getting-started/upgrade',
-        'getting-started/delete',
-      ],
-    },
-  ],
-
-  providersSidebar: [
-    {
-      type: 'category',
-      label: 'AWS',
-      items: [
-        'providers/aws/prerequisites',
-        'providers/aws/configuration',
-        'providers/aws/features',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Azure',
-      items: [
-        'providers/azure/prerequisites',
-        'providers/azure/configuration',
-        'providers/azure/features',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Hetzner',
-      items: [
-        'providers/hetzner/prerequisites',
-        'providers/hetzner/configuration',
-        'providers/hetzner/features',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Bare Metal',
-      items: [
-        'providers/bare-metal/prerequisites',
-        'providers/bare-metal/configuration',
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Local K3D',
-      items: [
-        'providers/local-k3d/prerequisites',
-        'providers/local-k3d/configuration',
+        'getting-started/basic-operations',
       ],
     },
   ],
